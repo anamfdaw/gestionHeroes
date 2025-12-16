@@ -1,0 +1,12 @@
+@if(heroe){
+  <div>
+    <h2>{{ heroe.nombre | uppercase }} Detalles</h2>
+    <div><span>id: </span>{{heroe.id}}</div>
+    <div>
+      <label for="heroe-nombre">Nombre: </label>
+        <input id="heroe-nombre" [(ngModel)]="heroe.nombre" placeholder="nombre">
+    </div>
+  </div>
+  <button (click)="save()">save</button>
+  <button (click)="goBack()">Volver</button>
+}

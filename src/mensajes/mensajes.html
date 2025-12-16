@@ -1,0 +1,13 @@
+@if(miServicio.listaMensajes.length>0){
+<div>
+    <h2> Mensajes </h2>
+    <button class="clear" (click)="miServicio.clear()">clear</button>
+    @for(mensaje of miServicio.listaMensajes; track mensaje){
+        <div>{{mensaje}}</div>
+      }
+      
+</div>
+}
+
+
+  

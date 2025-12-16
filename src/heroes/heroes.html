@@ -1,0 +1,18 @@
+<h2>Mis Héroes</h2>
+<ul class="heroes">
+  <li *ngFor="let heroe of heroes; trackBy: trackById"
+      [class.selected]="heroe === selectedHeroe"
+      (click)="OnSelect(heroe)">
+    <a [routerLink]="['/detalle', heroe.id]">
+      <span class="badge">{{heroe.id}}</span> {{heroe.nombre}}
+    </a>
+    <button class="delete" title="Borrar héroe" (click)="delete(heroe); $event.stopPropagation()">x</button>
+  </li>
+</ul>
+
+<div>
+  <label>Nombre del Héroe:
+    <input #heroeNombre />
+  </label>
+  <button (click)="add(heroeNombre.value); heroeNombre.value=''">add</button>
+</div>
